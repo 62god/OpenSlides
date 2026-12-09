@@ -39,6 +39,35 @@
 .hud{position:fixed;top:92px;right:274px;z-index:1500;background:rgba(0,0,0,.78);color:#9f9;font:11px/1.5 monospace;padding:6px 10px;border-radius:8px;pointer-events:none}.rep{max-height:320px;overflow:auto;padding-left:18px}.spin{padding:20px;text-align:center}
 .reduce *{animation:none!important;transition:none!important}@keyframes pin{from{opacity:0;transform:scale(.97) translateY(-4px)}}@keyframes fin{from{opacity:0}}@keyframes slideup{from{opacity:0;transform:translateY(14px)}}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+
+/* ---- cleaner chrome, collapsible panel, gradient picker, code ---- */
+#top{padding:8px 14px;gap:14px;min-height:58px}.ttl{font-size:15px;font-weight:600;padding:3px 8px}
+#menubar{gap:2px}.mb{font-size:12.5px;padding:3px 10px;color:var(--muted)}.mb:hover{color:inherit}
+.tright{gap:8px}.status{font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(127,127,127,.12);white-space:nowrap}
+#toolbar{padding:5px 12px;gap:3px}
+.psec{padding:0;border-bottom:1px solid var(--border)}.psec>*:not(.ph){margin-left:14px;margin-right:14px}.psec>:last-child{margin-bottom:12px}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;margin:0;cursor:pointer;user-select:none;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.ph:hover{color:inherit}
+.ph .chev{font-style:normal;font-size:10px;transition:transform .15s}.psec.collapsed .chev{transform:rotate(-90deg)}.psec.collapsed>:not(.ph){display:none}
+.prow{gap:8px;margin-top:6px;margin-bottom:6px}.prow>label{width:74px;font-size:12px}
+.pn,.ps,.psec input[type=text],.psec textarea{height:28px;box-sizing:border-box;background:rgba(127,127,127,.1);border:1px solid transparent;border-radius:8px;color:inherit;padding:0 8px;font-size:12.5px}
+.pn:hover,.ps:hover{border-color:var(--border)}.pn:focus,.ps:focus,.psec textarea:focus{outline:0;border-color:var(--accent)}
+.pcol{width:36px;height:28px;border-radius:8px}.prng{accent-color:var(--accent)}.val{font-size:11.5px;color:var(--muted);min-width:34px;text-align:right}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:6px;margin-bottom:6px}.btn.sm{padding:3px 10px;font-size:12px;height:26px}
+.psec textarea.code{display:block;height:auto;padding:8px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;width:calc(100% - 28px);resize:vertical;white-space:pre}
+.grad .gbar{height:20px;border-radius:10px;border:1px solid var(--border);cursor:copy}.grad .gtrack{position:relative;height:20px;margin-top:2px}
+.grad .gstop{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.55);cursor:grab;padding:0}.grad .gstop.on{box-shadow:0 0 0 2px var(--accent)}
+.gpre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gpre button{width:34px;height:22px;border-radius:6px;border:1px solid var(--border);cursor:pointer;padding:0}
+.apihelp{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;max-width:640px;max-height:60vh;overflow:auto}
+
+/* ---- quick navigate ---- */
+.qnav{position:fixed;inset:0;z-index:5000;display:grid;place-items:start center;padding-top:12vh;background:rgba(0,0,0,.45);animation:fin .12s}
+.qbox{width:min(560px,92vw);background:rgba(28,26,44,.97);color:#ececf6;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden;cursor:default}
+.qin{width:100%;box-sizing:border-box;padding:15px 18px;font-size:16px;background:transparent;color:inherit;border:0;border-bottom:1px solid rgba(255,255,255,.1);outline:0}
+.qlist{max-height:46vh;overflow:auto;padding:6px}.qh{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#9a98b4;padding:8px 10px 4px}
+.qrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}.qrow.on{background:rgba(139,108,255,.28)}
+.qn{min-width:30px;text-align:center;font-size:12px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.1)}.qt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc{font-style:normal;font-size:11px;color:#b7a6ff}.qs{background:none;border:0;color:#9a98b4;font-size:17px;cursor:pointer;padding:0 4px}.qs.on,.qs:hover{color:#ffd200}
+.qempty{padding:18px;color:#9a98b4;text-align:center;font-size:13px}.qfoot{padding:8px 14px;font-size:11px;color:#8c8aa8;border-top:1px solid rgba(255,255,255,.08)}
 </style></head><body><div id="app">Loading…</div><div id="toasts"></div><script>/* Open Slides — utilities. Worker-safe (no DOM use at load). */
 (function (G) {
   'use strict';
@@ -429,7 +458,7 @@
   const SH = (OS.shapes = {
     CAT, BYID, CATS,
     get: (id) => BYID[id] || BYID.rect,
-    adjOf(o) { const d = SH.get(o.kind); const a = d.adj.slice(); if (o.adj) for (let i = 0; i < a.length; i++) if (o.adj[i] != null) a[i] = o.adj[i]; return a; },
+    adjOf(o) { const d = SH.get(o.kind); const a = d.adj.slice(); if (o.adj) for (let i = 0; i < a.length; i++) if (o.adj[i] != null && isFinite(o.adj[i])) a[i] = o.adj[i]; return a; },
     /** parts for an object: {p:[[d,mode]], t:[x,y,w,h], open, ends, scale} */
     build(o) {
       const d = SH.get(o.kind), w = Math.max(0.01, Math.abs(o.w)), h = Math.max(0.01, Math.abs(o.h));
@@ -1049,6 +1078,78 @@
 })(self);
 
 ;
+/* Live runtime: physics + per-object scripts. Runs ONLY while presenting, on a throwaway copy of the slide. */
+(() => {
+  'use strict';
+  const OS = self.OS, U = OS.util, L = (OS.live = { allow: true });
+  let cur = null; const mouse = { x: 0, y: 0 }, keys = new Set(), errored = new Set();
+  const GLOB = ['window', 'document', 'fetch', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'eval', 'Function', 'importScripts', 'self', 'globalThis', 'OS', 'navigator', 'parent', 'top', 'location', 'WebSocket', 'Worker', 'open', 'alert'];
+  const dims = () => ({ W: OS.store.doc.settings.w, H: OS.store.doc.settings.h });
+  const PD = { on: true, gravity: 1, bounce: 0.5, friction: 0.1, collide: true, bounds: true, static: false, vx: 0, vy: 0 };
+  const dirty = () => { if (cur) cur.dirty = true; };
+  const fail = (o, e) => { if (o) o._err = 1; const k = o ? o.id : 'x'; if (!errored.has(k)) { errored.add(k); OS.ui.toast(`Script error (${(o && (o.name || o.kind)) || 'object'}): ${e && e.message}`, 'error'); } };
+  const call = (hd, ...a) => { if (hd.o && hd.o._err) return; try { return hd.fn(...a); } catch (e) { fail(hd.o, e); } };
+  const findAsset = (p) => { const n = String(p).split(/[\\/]/).pop().toLowerCase(); for (const a of OS.store.doc.assets.values()) if (a.id === p || (a.name || '').toLowerCase() === n) return a; return null; };
+  const setText = (o, s) => { const tx = o.text || { d: { z: 20, c: '#000000', a: 'c' }, p: [{ runs: [] }], va: 'm' }; o.text = Object.assign({}, tx, { p: [{ runs: [{ t: String(s) }] }] }); dirty(); };
+  const setColor = (o, c) => { o.fill = Object.assign({}, o.fill || {}, { type: 'solid', color: c }); dirty(); };
+  function spawn(op) {
+    op = op || {}; const o = { id: U.uid(), type: 'shape', kind: op.kind || 'rect', x: +op.x || 0, y: +op.y || 0, w: +op.w || 80, h: +op.h || 80, rot: +op.rot || 0 }; if (op.name) o.name = String(op.name);
+    if (op.img) { o.type = 'image'; const a = findAsset(op.img); if (a) { o.asset = a.id; if (!op.w) { const r = Math.min(1, 300 / a.w); o.w = a.w * r; o.h = a.h * r; } } else if (/^(https?:|data:|blob:)/i.test(op.img)) fetch(op.img).then((r) => r.blob()).then((b) => OS.assets.add(b, String(op.img).split('/').pop().slice(0, 40) || 'image')).then((a) => { o.asset = a.id; if (!op.w) { const r = Math.min(1, 300 / a.w); o.w = a.w * r; o.h = a.h * r; } dirty(); }).catch(() => OS.ui.toast('spawn: could not load ' + op.img, 'error')); else OS.ui.toast('spawn: image "' + op.img + '" is not in this deck (add it via Insert → Image, or use a URL)', 'error'); }
+    else { o.fill = { type: 'solid', color: op.fill || '#4f8cff' }; o.stroke = op.stroke === null ? null : { color: op.stroke || '#2c5fb8', width: op.strokeWidth || 2 }; }
+    if (op.opacity != null) o.opacity = op.opacity; if (op.text != null) setText(o, op.text);
+    if (op.physics) { o.phys = Object.assign({}, PD, op.physics === true ? {} : op.physics); o.vx = +o.phys.vx || 0; o.vy = +o.phys.vy || 0; }
+    cur.slide.objs.push(o); dirty(); return o;
+  }
+  function compile(o) {
+    const reg = (t, fn) => cur.on[t].push({ fn, o }), { W, H } = dims();
+    const api = { me: o, W, H, keys, mouse, obj: (n) => cur.slide.objs.find((q) => q.name === n || q.id === n) || null, objects: () => cur.slide.objs.slice(), spawn, remove: (q) => { const i = cur.slide.objs.indexOf(q); if (i >= 0) cur.slide.objs.splice(i, 1); dirty(); }, on: (t, fn) => reg(t, fn), key: (k, fn) => reg('keydown', (e) => (e.key.toLowerCase() === String(k).toLowerCase() ? fn(e) : undefined)), onStart: (fn) => reg('start', fn), onUpdate: (fn) => reg('update', fn), every: (ms, fn) => cur.timers.push({ ms, fn, t: 0, rep: 1, o }), after: (ms, fn) => cur.timers.push({ ms, fn, t: 0, rep: 0, o }), goto: (n) => OS.present.goto && OS.present.goto(n), setText, setColor, random: (a, b) => (b == null ? Math.random() * (a == null ? 1 : a) : a + Math.random() * (b - a)), log: (...a) => console.log('[script]', ...a) };
+    try { const f = new Function(...Object.keys(api), ...GLOB, '\n' + o.code); f(...Object.values(api), ...GLOB.map(() => undefined)); } catch (e) { fail(o, e); }
+  }
+  L.hasLive = (s) => s.objs.some((o) => (o.phys && o.phys.on) || (o.code && L.allow));
+  L.enter = (slide) => {
+    cur = null; keys.clear(); errored.clear(); if (!L.hasLive(slide)) return null;
+    const live = U.clone(slide); cur = { slide: live, on: { keydown: [], keyup: [], click: [], start: [], update: [] }, timers: [], dirty: true };
+    for (const o of live.objs) if (o.phys && o.phys.on) { o.vx = o.phys.static ? 0 : +o.phys.vx || 0; o.vy = o.phys.static ? 0 : +o.phys.vy || 0; }
+    for (const o of live.objs.slice()) if (o.code && L.allow) { o._err = 0; compile(o); }
+    cur.on.start.forEach((hd) => call(hd)); return live;
+  };
+  L.end = () => { cur = null; keys.clear(); };
+  L._cur = () => cur && cur.slide;
+  L.key = (type, e) => {
+    const k = (e.key || '').toLowerCase(); if (type === 'keydown') keys.add(k); else keys.delete(k); if (!cur) return false;
+    let used = false; for (const hd of cur.on[type]) { if (call(hd, e) === true) used = true; } dirty(); return used && e.key !== 'Escape';
+  };
+  L.clickAt = (px, py) => {
+    if (!cur || !cur.on.click.length) return false; mouse.x = px; mouse.y = py; const set = new Set(cur.on.click.map((hd) => hd.o)), o = OS.ed.linkAt(cur.slide, px, py, (q) => set.has(q)); if (!o) return false;
+    cur.on.click.filter((hd) => hd.o === o).forEach((hd) => call(hd)); dirty(); return true;
+  };
+  function physics(dt) {
+    const { W, H } = dims(), bs = cur.slide.objs.filter((o) => o.phys && o.phys.on && !o.hidden); if (!bs.length) return false;
+    const p0 = bs.map((o) => [o.x, o.y]), n = 2, h = dt / n, E = (o) => (o.phys.bounce == null ? 0.5 : o.phys.bounce);
+    for (let s = 0; s < n; s++) {
+      for (const o of bs) { if (o.phys.static) continue; o.vy += (o.phys.gravity == null ? 1 : o.phys.gravity) * 900 * h; o.x += o.vx * h; o.y += o.vy * h; }
+      for (const o of bs) { if (o.phys.static || o.phys.bounds === false) continue; const e = E(o), fr = o.phys.friction == null ? 0.1 : o.phys.friction;
+        if (o.x < 0) { o.x = 0; o.vx = Math.abs(o.vx) * e; } if (o.x + o.w > W) { o.x = W - o.w; o.vx = -Math.abs(o.vx) * e; } if (o.y < 0) { o.y = 0; o.vy = Math.abs(o.vy) * e; }
+        if (o.y + o.h > H) { o.y = H - o.h; o.vy = o.vy > 0 ? -o.vy * e : o.vy; if (Math.abs(o.vy) < 25) o.vy = 0; o.vx *= Math.pow(1 - fr, h * 10); if (Math.abs(o.vx) < 1) o.vx = 0; } }
+      for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+        const a = bs[i], b = bs[j]; if (a.phys.collide === false || b.phys.collide === false || (a.phys.static && b.phys.static)) continue;
+        const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (ox <= 0 || oy <= 0) continue;
+        const ma = a.phys.static ? 0 : 1, mb = b.phys.static ? 0 : 1, e = (E(a) + E(b)) / 2, X = ox < oy, k = X ? 'x' : 'y', v = X ? 'vx' : 'vy', sz = X ? 'w' : 'h';
+        const dir = a[k] + a[sz] / 2 < b[k] + b[sz] / 2 ? -1 : 1, sep = (X ? ox : oy) * dir; a[k] += (sep * ma) / (ma + mb); b[k] -= (sep * mb) / (ma + mb);
+        const rv = (a[v] - b[v]) * dir; if (rv < 0) { const j2 = (-(1 + e) * rv) / (ma + mb); a[v] += j2 * ma * dir; b[v] -= j2 * mb * dir; }
+      }
+    }
+    return bs.some((o, i) => Math.abs(o.x - p0[i][0]) > 0.01 || Math.abs(o.y - p0[i][1]) > 0.01);
+  }
+  L.tick = (dt) => {
+    if (!cur) return false; dt = Math.min(dt, 0.05); let ch = cur.dirty; cur.dirty = false;
+    for (const t of cur.timers.slice()) { t.t += dt * 1000; if (t.t >= t.ms) { call(t, ); if (t.rep) t.t -= t.ms; else cur.timers.splice(cur.timers.indexOf(t), 1); ch = true; } }
+    if (cur.on.update.length) { cur.on.update.forEach((hd) => call(hd, dt)); ch = true; }
+    return physics(dt) || ch || cur.dirty;
+  };
+})();
+
+;
 /* Open Slides — editor: canvas, selection, transforms, text editing, clipboard, virtualized filmstrip. */
 (function (G) {
   'use strict';
@@ -1065,7 +1166,7 @@
   const corners = (o) => { const cx = o.x + o.w / 2, cy = o.y + o.h / 2, a = ((o.rot || 0) * PI) / 180; return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => { const [rx, ry] = rotPt((sx * o.w) / 2, (sy * o.h) / 2, a); return [cx + rx, cy + ry]; }); };
   const aabb = (os) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const o of os) for (const [x, y] of corners(o)) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
   ED.aabb = aabb;
-  ED.linkAt = (slide, px, py) => { const os = slide.objs; for (let i = os.length - 1; i >= 0; i--) { const o = os[i]; if (!o.hidden && o.link && hit(o, px, py, 1)) return o; } return null; };
+  ED.linkAt = (slide, px, py, pred) => { const os = slide.objs; for (let i = os.length - 1; i >= 0; i--) { const o = os[i]; if (!o.hidden && (pred ? pred(o) : o.link) && hit(o, px, py, 1)) return o; } return null; };
   const toLocal = (o, px, py) => { const [x, y] = rotPt(px - (o.x + o.w / 2), py - (o.y + o.h / 2), (-(o.rot || 0) * PI) / 180); return [x, y]; };
   const hit = (o, px, py, tol) => {
     const [x, y] = toLocal(o, px, py);
@@ -1454,7 +1555,7 @@
         { label: 'Download as', sub: [{ label: 'Open Slides (.opnslide)', run: () => OS.io.save(false, true) }, { label: 'PowerPoint (.pptx)', run: () => OS.io.exportPptx() }, { label: 'PDF (.pdf)', run: () => OS.io.exportPdf() }] },
         { label: 'Google Drive', sub: [{ label: 'Connect Google account…', run: () => OS.google.connect() }, { label: 'Save to Drive', run: () => OS.google.save() }, { label: 'Open from Drive…', run: () => OS.google.openPicker() }] }, sep, A('settings')],
       Edit: () => [A('undo'), A('redo'), sep, A('cut'), A('copy'), A('paste'), A('dup'), A('del'), sep, A('selAll')],
-      View: () => [A('present'), A('presentCur'), A('runFps'), sep, A('zoomFit'), A('zoomIn'), A('zoomOut'), sep, { label: 'Performance HUD', check: () => OS.settings.get('perf.hud'), run: () => OS.settings.set('perf.hud', !OS.settings.get('perf.hud')) }],
+      View: () => [A('quickNav'), A('present'), A('presentCur'), A('runFps'), sep, A('zoomFit'), A('zoomIn'), A('zoomOut'), sep, { label: 'Performance HUD', check: () => OS.settings.get('perf.hud'), run: () => OS.settings.set('perf.hud', !OS.settings.get('perf.hud')) }],
       Insert: () => [A('textbox'), A('image'), A('scribble'), A('link'), { label: 'Shape', sub: SH.CATS.filter((c) => c !== 'Lines').map((c) => ({ label: c, run: () => ui.shapePicker($('#menubar'), 0) })) }, { label: 'Line / connector', run: () => ui.shapePicker($('#menubar'), 1) }, sep, A('newSlide'), { label: 'New slide with layout', sub: [['Title slide', 'title'], ['Title and body', 'body'], ['Section header', 'section'], ['Blank', 'blank']].map(([l, k]) => ({ label: l, run: () => ED.newSlide(k) })) }],
       Format: () => [A('bold'), A('italic'), A('underline'), sep, { label: 'Align', sub: [['Left', 'l'], ['Center', 'c'], ['Right', 'r']].map(([l, a]) => ({ label: l, run: () => ED.fmt({ a }) })) }, { label: 'Vertical align', sub: [['Top', 't'], ['Middle', 'm'], ['Bottom', 'b']].map(([l, va]) => ({ label: l, run: () => ED.editObjs((o) => { if (o.text) o.text = Object.assign({}, o.text, { va }); }) })) }, sep, { label: 'Font Store…', cmd: 'fontStore' }],
       Slide: () => [A('newSlide'), A('dupSlide'), A('delSlide'), A('bgimage'), sep, { label: 'Move slide', sub: [['Up', 'up'], ['Down', 'down'], ['To beginning', 'top'], ['To end', 'bottom']].map(([l, w]) => ({ label: l, run: () => ED.moveSlides(w) })) }, A('skip'), sep, { label: 'Transition & animations…', run: () => ui.panelTab('Animate') }, { label: 'Background…', run: () => ui.panelTab('Slide') }],
@@ -1472,7 +1573,25 @@
   const sel = (opts, v, fn) => h('select', { class: 'ps', onchange: (e) => fn(e.target.value) }, opts.map((o) => h('option', { value: Array.isArray(o) ? o[0] : o, selected: (Array.isArray(o) ? o[0] : o) == v }, Array.isArray(o) ? o[1] : o)));
   const col = (v, fn) => h('input', { type: 'color', class: 'pcol', value: /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000', oninput: (e) => fn(e.target.value) });
   const rng = (v, a, b, st, fn) => h('input', { type: 'range', min: a, max: b, step: st, value: v, class: 'prng', oninput: (e) => fn(+e.target.value) });
-  const sect = (t, ...c) => h('div', { class: 'psec' }, h('div', { class: 'ph' }, t), ...c);
+
+  const GP = [['Sunset', [[0, '#ff512f'], [1, '#dd2476']], 90], ['Ocean', [[0, '#2193b0'], [1, '#6dd5ed']], 90], ['Aurora', [[0, '#00c6ff'], [0.5, '#7b2ff7'], [1, '#ff6ec7']], 45], ['Forest', [[0, '#134e5e'], [1, '#71b280']], 90], ['Gold', [[0, '#f7971e'], [1, '#ffd200']], 90], ['Night', [[0, '#0f0c29'], [0.5, '#302b63'], [1, '#24243e']], 90], ['Candy', [[0, '#fbc2eb'], [1, '#a6c1ee']], 90], ['Mono', [[0, '#ffffff'], [1, '#000000']], 90]];
+  const gradPicker = (f, set) => {
+    const stops = (f.stops && f.stops.length > 1 ? f.stops : [[0, f.color || '#4f8cff'], [1, f.color2 || '#1a2b6b']]).map((s) => [+s[0], s[1]]).sort((a, b) => a[0] - b[0]), si = Math.min(ui._gsel || 0, stops.length - 1);
+    const css = (a) => `linear-gradient(90deg,${a.map((s) => `${s[1]} ${Math.round(s[0] * 100)}%`).join(',')})`, cp = () => stops.map((x) => [x[0], x[1]]);
+    const commit = (arr, extra, key) => set((q) => { const st = arr.map((s) => [s[0], s[1]]).sort((a, b) => a[0] - b[0]); q.fill = Object.assign({}, q.fill, { stops: st, color: st[0][1], color2: st[st.length - 1][1] }, extra); }, key);
+    const bar = h('div', { class: 'gbar', title: 'Click the bar to add a color stop' }); bar.style.background = css(stops);
+    bar.onpointerdown = (e) => { const r = bar.getBoundingClientRect(), pos = U.clamp((e.clientX - r.left) / r.width, 0, 1), c = stops.reduce((b, s) => (Math.abs(s[0] - pos) < Math.abs(b[0] - pos) ? s : b))[1], arr = cp().concat([[pos, c]]).sort((a, b) => a[0] - b[0]); ui._gsel = arr.findIndex((s) => s[0] === pos); commit(arr); };
+    const track = h('div', { class: 'gtrack' });
+    stops.forEach((s, i) => { const m = h('button', { class: 'gstop' + (i === si ? ' on' : ''), title: Math.round(s[0] * 100) + '%' }); m.style.left = s[0] * 100 + '%'; m.style.background = s[1];
+      m.onpointerdown = (e) => { e.preventDefault(); ui._gsel = i; const r = bar.getBoundingClientRect(), move = (ev) => { const arr = cp(); arr[i][0] = U.clamp((ev.clientX - r.left) / r.width, 0, 1); commit(arr, null, 'gd'); }, up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); ui.renderPanel(); }; addEventListener('pointermove', move); addEventListener('pointerup', up); }; track.append(m); });
+    const cs = stops[si];
+    return h('div', { class: 'grad' }, bar, track,
+      row('Stop', col(cs[1], (v) => { const arr = cp(); arr[si][1] = v; commit(arr, null, 'gc'); }), num(Math.round(cs[0] * 100), (v) => { const arr = cp(); arr[si][0] = U.clamp(v / 100, 0, 1); commit(arr); }), h('button', { class: 'btn sm', title: 'Remove this stop', disabled: stops.length < 3, onclick: () => { commit(stops.filter((_, k) => k !== si)); ui._gsel = 0; } }, '✕')),
+      f.type === 'linear' ? row('Angle', rng(f.angle == null ? 90 : f.angle, 0, 360, 1, (v) => set((q) => { q.fill = Object.assign({}, q.fill, { angle: v }); }, 'ga')), h('span', { class: 'val' }, Math.round(f.angle == null ? 90 : f.angle) + '°')) : null,
+      h('div', { class: 'gpre' }, GP.map(([n, st, an]) => { const b = h('button', { title: n, onclick: () => { set((q) => { q.fill = Object.assign({}, q.fill, { stops: st.map((x) => x.slice()), color: st[0][1], color2: st[st.length - 1][1], angle: an }); }); ui._gsel = 0; } }); b.style.background = css(st); return b; })));
+  };
+  ui._col = ui._col || { Physics: 1, Script: 1, Link: 1 };
+  const sect = (t, ...c) => { const s = h('div', { class: 'psec' + (ui._col[t] ? ' collapsed' : '') }, h('div', { class: 'ph', onclick: () => { ui._col[t] = !ui._col[t]; s.classList.toggle('collapsed', !!ui._col[t]); } }, h('span', {}, t), h('i', { class: 'chev' }, '▾')), ...c); return s; };
   function formatPanel() {
     const os = ED.objs(), o = os[0], p = h('div', {});
     if (!o) return h('div', { class: 'empty' }, 'Select an object to edit its format.', h('br'), 'Double-click the slide to add text.');
@@ -1481,9 +1600,16 @@
     { const L = o.link || null, lt = L ? L.t : 'none', setL = (v) => { set((q) => { if (v) q.link = v; else delete q.link; }); ED.emit('selection'); };
       const slides = S.slides.map((s, i) => { const tx = ((s.objs.find((q) => q.text && q.text.runs && q.text.runs.length) || {}).text || {}); const w = JSON.stringify(tx).match(/"t":"([^"]{1,28})/); return [s.id, (i + 1) + (w ? '. ' + w[1] : '')]; });
       p.append(h('div', { class: 'lnk' }, sect('Link', row('Action', sel([['none', 'None'], ['slide', 'Go to slide…'], ['next', 'Next slide'], ['prev', 'Previous slide'], ['first', 'First slide'], ['last', 'Last slide'], ['url', 'Web address (URL)']], lt, (v) => setL(v === 'none' ? null : v === 'slide' ? { t: 'slide', id: slides[Math.min(ED.idx + 1, slides.length - 1)][0] } : v === 'url' ? { t: 'url', url: 'https://' } : { t: v }))), lt === 'slide' ? row('Slide', sel(slides, L.id, (v) => setL({ t: 'slide', id: v }))) : null, lt === 'url' ? row('URL', h('input', { class: 'pn', value: L.url || '', onchange: (e) => setL({ t: 'url', url: e.target.value.trim() }) })) : null, L ? h('div', { class: 'hint' }, 'Works in Present mode: click the object to follow the link.') : null))); }
+
+    { const P0 = o.phys || {}, on = !!P0.on, setP = (k, v, key) => set((q) => { q.phys = Object.assign({}, { on: true, gravity: 1, bounce: 0.5, friction: 0.1, collide: true, bounds: true, static: false, vx: 0, vy: 0 }, q.phys, { [k]: v }); }, key), gv = (k, d) => (P0[k] == null ? d : P0[k]);
+      const sl = (lab, k, d, a, b, st) => row(lab, rng(gv(k, d), a, b, st, (v) => setP(k, v, 'ph' + k)), h('span', { class: 'val' }, Math.round(gv(k, d) * 100) / 100)), ck = (lab, k, d) => h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !!gv(k, d), onchange: (e) => setP(k, e.target.checked) }), lab);
+      p.append(sect('Physics', h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: on, onchange: (e) => { setP('on', e.target.checked); ED.emit('selection'); } }), 'Enable physics (while presenting)'), ...(on ? [sl('Gravity', 'gravity', 1, -2, 4, 0.1), sl('Bounce', 'bounce', 0.5, 0, 1.2, 0.01), sl('Friction', 'friction', 0.1, 0, 1, 0.01), ck('Collide with other physics objects', 'collide', true), ck('Stay inside the slide', 'bounds', true), ck('Static (never moves, others bounce off)', 'static', false), row('Start speed', num(gv('vx', 0), (v) => setP('vx', v)), num(gv('vy', 0), (v) => setP('vy', v)))] : [h('div', { class: 'hint' }, 'Gravity, collisions and bounce. Runs in Present mode.')]))); }
+    { const ta = h('textarea', { class: 'code', spellcheck: false, rows: 8, placeholder: "// JavaScript, runs while presenting\nkey('w', () => { me.y -= 10; });", onchange: (e) => set((q) => { if (e.target.value.trim()) q.code = e.target.value; else delete q.code; }) }); ta.value = o.code || '';
+      const imp = () => { const inp = h('input', { type: 'file', accept: '.js,.txt,text/javascript', style: 'display:none', onchange: async () => { const f = inp.files[0]; inp.remove(); if (!f) return; const t = await f.text(); set((q) => { q.code = t; }); ED.emit('selection'); } }); document.body.appendChild(inp); inp.click(); };
+      p.append(sect('Script', row('Name', h('input', { class: 'pn', value: o.name || '', placeholder: "for obj('name')", onchange: (e) => set((q) => { if (e.target.value.trim()) q.name = e.target.value.trim(); else delete q.name; }) })), ta, h('div', { class: 'prow' }, h('button', { class: 'btn sm', onclick: imp }, 'Import .js…'), h('button', { class: 'btn sm', onclick: () => ui.scriptHelp() }, 'API help'), o.code ? h('button', { class: 'btn sm', onclick: () => { set((q) => { delete q.code; }); ED.emit('selection'); } }, 'Clear') : null))); }
     if (o.type === 'group') return p;
     const f = o.fill || { type: 'none' };
-    if (o.type !== 'image') p.append(sect('Fill', row('Type', sel([['none', 'None'], ['solid', 'Solid'], ['linear', 'Linear gradient'], ['radial', 'Radial gradient']], f.type, (v) => { set((q) => { q.fill = Object.assign({ color: '#4f8cff', color2: '#1a2b6b', angle: 90 }, q.fill, { type: v }); }); ED.emit('selection'); })), f.type !== 'none' ? row('Color', col(f.color, (v) => set((q) => { q.fill = Object.assign({}, q.fill, { color: v }); }, 'fc')), f.type === 'linear' || f.type === 'radial' ? col(f.color2 || '#000000', (v) => set((q) => { q.fill = Object.assign({}, q.fill, { color2: v }); }, 'fc2')) : null) : null, f.type === 'linear' ? row('Angle', num(f.angle == null ? 90 : f.angle, (v) => set((q) => { q.fill = Object.assign({}, q.fill, { angle: v }); }))) : null, f.type !== 'none' ? row('Transparency', rng(1 - (f.alpha == null ? 1 : f.alpha), 0, 1, 0.01, (v) => set((q) => { q.fill = Object.assign({}, q.fill, { alpha: 1 - v }); }, 'fa'))) : null));
+    if (o.type !== 'image') p.append(sect('Fill', row('Type', sel([['none', 'None'], ['solid', 'Solid'], ['linear', 'Linear gradient'], ['radial', 'Radial gradient']], f.type, (v) => { set((q) => { q.fill = Object.assign({ color: '#4f8cff', color2: '#1a2b6b', angle: 90 }, q.fill, { type: v }); }); ED.emit('selection'); })), f.type === 'solid' ? row('Color', col(f.color, (v) => set((q) => { q.fill = Object.assign({}, q.fill, { color: v }); }, 'fc'))) : null, f.type === 'linear' || f.type === 'radial' ? gradPicker(f, set) : null, f.type !== 'none' ? row('Transparency', rng(1 - (f.alpha == null ? 1 : f.alpha), 0, 1, 0.01, (v) => set((q) => { q.fill = Object.assign({}, q.fill, { alpha: 1 - v }); }, 'fa'))) : null));
     const st = o.stroke || { width: 0 }, line = SH.isLine(o.kind) && o.type !== 'image';
     p.append(sect(line ? 'Line' : 'Border', row('Color / weight', col(st.color || '#000000', (v) => set((q) => { q.stroke = Object.assign({ width: 2 }, q.stroke, { color: v }); }, 'sc')), num(st.width || 0, (v) => set((q) => { q.stroke = Object.assign({ color: '#000000' }, q.stroke, { width: Math.max(0, v) }); }, 'sw'), { min: 0 })), row('Style', sel(['solid', 'dash', 'dot', 'dashdot', 'longdash'], st.dash || 'solid', (v) => set((q) => { q.stroke = Object.assign({ color: '#000000', width: 2 }, q.stroke, { dash: v }); }))), line ? row('Start / end', sel(['none', 'arrow', 'open', 'stealth', 'diamond', 'oval'], st.head || 'none', (v) => set((q) => { q.stroke = Object.assign({}, q.stroke, { head: v }); })), sel(['none', 'arrow', 'open', 'stealth', 'diamond', 'oval'], st.tail || 'none', (v) => set((q) => { q.stroke = Object.assign({}, q.stroke, { tail: v }); }))) : null));
     const sh = o.shadow || {}; p.append(sect('Shadow', row('Enabled', h('input', { type: 'checkbox', checked: !!(sh.on), onchange: (e) => { set((q) => { q.shadow = Object.assign({ color: '#000000', blur: 10, dx: 3, dy: 5, alpha: 0.4 }, q.shadow, { on: e.target.checked }); }); ED.emit('selection'); } })), sh.on ? [row('Color', col(sh.color || '#000000', (v) => set((q) => { q.shadow = Object.assign({}, q.shadow, { color: v }); }, 'shc'))), row('Blur', rng(sh.blur == null ? 10 : sh.blur, 0, 50, 1, (v) => set((q) => { q.shadow = Object.assign({}, q.shadow, { blur: v }); }, 'shb'))), row('Offset X/Y', num(sh.dx, (v) => set((q) => { q.shadow = Object.assign({}, q.shadow, { dx: v }); })), num(sh.dy, (v) => set((q) => { q.shadow = Object.assign({}, q.shadow, { dy: v }); }))), row('Opacity', rng(sh.alpha == null ? 0.4 : sh.alpha, 0, 1, 0.01, (v) => set((q) => { q.shadow = Object.assign({}, q.shadow, { alpha: v }); }, 'sha')))] : null));
@@ -1508,8 +1634,28 @@
       sect('Page setup', row('Size', sel([['960x540', 'Widescreen 16:9'], ['960x720', 'Standard 4:3'], ['960x600', '16:10']], W + 'x' + H, (v) => { const [w, hh] = v.split('x').map(Number); S.doc.settings.w = w; S.doc.settings.h = hh; OS.persist.touchDoc(); S.slides.forEach((x) => S.touch(x)); ED.layout(); OS.ed.film.thumbs.clear(); OS.ed.film.update(); }))),
       sect('Slide', row('Skip in presentation', h('input', { type: 'checkbox', checked: !!s.skip, onchange: (e) => S.mutate(s, (q) => { q.skip = e.target.checked; }) }))));
   }
+  ui.scriptHelp = () => ui.dialog('Script API (JavaScript)', h('pre', { class: 'apihelp' }, `Scripts run only while presenting, on a temporary copy of the slide:
+your deck is never changed. Not a security sandbox: only run scripts you trust.
+
+me                       the object this script is attached to
+obj('name')              another object (set its Name in the Script section)
+objects()                every object on this slide
+spawn({kind:'ellipse', x, y, w, h, fill:'#f00', physics:true})
+spawn({img:'photo.png', x, y, w, h})   image already in this deck (by file name) or an http(s) URL
+remove(o)
+
+key('w', e => { me.y -= 10; })   key press (repeats while held)
+on('keyup', fn)   on('click', fn)   click = this object was clicked
+onStart(fn)   onUpdate(dt => {...})   every(ms, fn)   after(ms, fn)
+keys.has('a')            is a key held right now (use inside onUpdate)
+mouse.x / mouse.y        where the last click landed (slide coordinates)
+setColor(o,'#f00')   setText(o,'hi')   goto(3)   random(a,b)   W, H
+
+Properties: x y w h rot opacity hidden name vx vy
+            fill.color  stroke.color  stroke.width  phys.gravity ...
+Browsers cannot read disk paths: add pictures with Insert → Image, then use the file name.`), [{ label: 'Close', primary: true }]);
   ui.bgImage = () => { const inp = h('input', { type: 'file', accept: 'image/*', style: 'display:none', onchange: async () => { const f = inp.files[0]; inp.remove(); if (!f) return; const a = await OS.assets.add(f, f.name), s = ED.cur(); S.mutate(s, (q) => { q.bg = { type: 'image', asset: a.id, color: (q.bg && q.bg.color) || '#ffffff' }; }); ui.renderPanel(); ED.inv(3); } }); document.body.appendChild(inp); inp.click(); };
-  ui.renderPanel = () => { const t = ui._tab || 'Format', body = $('#panelbody'); if (!body) return; document.querySelectorAll('#paneltabs button').forEach((b) => b.classList.toggle('on', b.textContent === t)); const act = document.activeElement; if (act && body.contains(act) && /INPUT|SELECT/.test(act.tagName) && act.type !== 'checkbox' && ui._busy) return; body.innerHTML = ''; body.appendChild(t === 'Format' ? formatPanel() : t === 'Animate' ? animPanel() : slidePanel()); };
+  ui.renderPanel = () => { const t = ui._tab || 'Format', body = $('#panelbody'); if (!body) return; document.querySelectorAll('#paneltabs button').forEach((b) => b.classList.toggle('on', b.textContent === t)); const act = document.activeElement; if (act && body.contains(act) && /INPUT|SELECT|TEXTAREA/.test(act.tagName) && act.type !== 'checkbox' && ui._busy) return; body.innerHTML = ''; body.appendChild(t === 'Format' ? formatPanel() : t === 'Animate' ? animPanel() : slidePanel()); };
   ui.buildPanel = (el) => { el.append(h('div', { id: 'paneltabs' }, ['Format', 'Animate', 'Slide'].map((t) => h('button', { onclick: () => ui.panelTab(t) }, t))), h('div', { id: 'panelbody' })); const r = U.throttleRaf(() => ui.renderPanel()); ED.on('selection', r); ED.on('slide', r); ED.on('props', () => { if (ui._tab !== 'Animate') { ui._busy = 1; r(); } }); S.on('load', r); };
   ED.on('ctx', (e, onObj) => ui.menu({ x: e.clientX, y: e.clientY }, onObj ? [{ cmd: 'cut' }, { cmd: 'copy' }, { cmd: 'paste' }, { cmd: 'dup' }, { cmd: 'del' }, { sep: 1 }, { label: 'Order', sub: [{ cmd: 'front' }, { cmd: 'fwd' }, { cmd: 'bwd' }, { cmd: 'back' }] }, { cmd: 'group' }, { cmd: 'ungroup' }, { sep: 1 }, { label: 'Animate…', run: () => ui.panelTab('Animate') }, { label: 'Format options', run: () => ui.panelTab('Format') }] : [{ cmd: 'paste' }, { cmd: 'newSlide' }, { cmd: 'selAll' }, { label: 'Background…', run: () => ui.panelTab('Slide') }]));
   ED.on('filmctx-none', () => {});
@@ -1645,13 +1791,13 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
     st && draw();
   }
   function draw() {
-    if (!st || st.inTrans) return; const slide = S.slides[st.i], { W, H } = { W: S.doc.settings.w, H: S.doc.settings.h }, k = cv.width / W; let map = null;
+    if (!st || st.inTrans) return; const slide = st.live || S.slides[st.i], { W, H } = { W: S.doc.settings.w, H: S.doc.settings.h }, k = cv.width / W; let map = null;
     if (st.fpsMode && !st.respect) map = null; else if (slide.an && slide.an.length) { const tl = st.tl; map = OS.anim.stateAt(slide, tl, st.step, st.step === st.doneStep ? 1e9 : performance.now() - st.t0, W, H); }
     ctx.setTransform(k, 0, 0, k, 0, 0); OS.render.drawSlide(ctx, slide, { w: W, h: H, px: k, img: OS.assets.get, anim: map });
     if (pv) drawPresenterExtras();
   }
   function loop() {
-    raf = requestAnimationFrame(loop); if (!st) return; const now = performance.now();
+    raf = requestAnimationFrame(loop); if (!st) return; const now = performance.now(); { const dt = (now - (st.lt || now)) / 1000; st.lt = now; if (st.live && !st.inTrans && OS.live.tick(dt)) st.dirty = 1; }
     if (st.fpsMode && !st.paused && !st.inTrans) fpsTick(now);
     if (st.step >= 0 && st.step !== st.doneStep) { const dur = st.tl.steps[st.step] ? st.tl.steps[st.step].dur : 0; if (now - st.t0 >= dur) { st.doneStep = st.step; if (st.step === 0) st.step = 0; } draw(); } else if (st.dirty) { st.dirty = 0; draw(); }
     st.animating = st.step !== st.doneStep;
@@ -1662,12 +1808,13 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
     let to = l.t === 'slide' ? S.slides.findIndex((s) => s.id === l.id) : l.t === 'next' ? v.find((x) => x > st.i) : l.t === 'prev' ? [...v].reverse().find((x) => x < st.i) : l.t === 'first' ? 0 : l.t === 'last' ? n - 1 : -1;
     if (to == null || to < 0) return true; showSlide(to, { transition: 1 }); return true;
   }
-  function linkFromEvent(e) { if (!st || st.inTrans) return null; const r = cv.getBoundingClientRect(), W = S.doc.settings.w, H = S.doc.settings.h, px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H; if (px < 0 || py < 0 || px > W || py > H) return null; const o = OS.ed.linkAt(S.slides[st.i], px, py); return o ? o.link : null; }
+  function slidePt(e) { if (!st || st.inTrans) return null; const r = cv.getBoundingClientRect(), W = S.doc.settings.w, H = S.doc.settings.h; return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+  function linkFromEvent(e) { if (!st || st.inTrans) return null; const r = cv.getBoundingClientRect(), W = S.doc.settings.w, H = S.doc.settings.h, px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H; if (px < 0 || py < 0 || px > W || py > H) return null; const o = OS.ed.linkAt(st.live || S.slides[st.i], px, py); return o ? o.link : null; }
   function showSlide(i, opt) {
     opt = opt || {}; const old = st && st.i, slide = S.slides[i]; if (!slide) return; const tr = slide.tr || { type: 'none' };
-    const begin = () => { st.i = i; st.tl = OS.anim.timeline(slide); st.step = 0; st.doneStep = -1; st.t0 = performance.now(); st.inTrans = false; st.dirty = 1; if (!st.tl.steps[0].anims.length) st.doneStep = 0; if (pv) updateNotes(); };
+    const begin = () => { st.i = i; st.live = OS.live.enter(slide); st.tl = OS.anim.timeline(slide); st.step = 0; st.doneStep = -1; st.t0 = performance.now(); st.inTrans = false; st.dirty = 1; if (!st.tl.steps[0].anims.length) st.doneStep = 0; if (pv) updateNotes(); };
     if (opt.transition && tr.type !== 'none' && old != null && old !== i && !opt.instant) {
-      const A = rasterize(S.slides[old], cv.width, cv.height), B = rasterize(slide, cv.width, cv.height, 'initial'); if (!trans) { try { trans = OS.makeTrans(glcv); } catch (e) { trans = new C2Trans(glcv); } } trans.begin(A, B); st.inTrans = true; st.i = i; glcv.style.visibility = 'visible'; const t0 = performance.now(), dur = tr.dur || 700; P.transKind = trans.kind;
+      const A = rasterize((st && st.live) || S.slides[old], cv.width, cv.height), B = rasterize(slide, cv.width, cv.height, 'initial'); if (!trans) { try { trans = OS.makeTrans(glcv); } catch (e) { trans = new C2Trans(glcv); } } trans.begin(A, B); st.inTrans = true; st.i = i; glcv.style.visibility = 'visible'; const t0 = performance.now(), dur = tr.dur || 700; P.transKind = trans.kind;
       const run = () => { if (!st || !st.inTrans) return; const t = Math.min(1, (performance.now() - t0) / dur); trans.draw(tr.type, tr.dir, t); if (t < 1) requestAnimationFrame(run); else { glcv.style.visibility = 'hidden'; begin(); } }; run();
     } else { begin(); if (opt.final) { st.step = st.tl.total; st.doneStep = st.step; } }
     OS.events.emit('present', i);
@@ -1680,7 +1827,7 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
   function prev() { if (!st || st.inTrans) return; if (st.step > 0 && st.tl.total) { st.step--; st.doneStep = st.step; st.dirty = 1; return; } const v = visible(), at = v.indexOf(st.i), pi = at > 0 ? v[at - 1] : null; if (pi != null) showSlide(pi, { final: 1, instant: 1 }); }
   function endCard() { if (blank) return; blank = h('div', { class: 'endcard' }, 'End of presentation — click or press Esc to exit'); root.appendChild(blank); }
   function onKey(e) {
-    if (!P.active) return; const k = e.key; e.preventDefault(); e.stopPropagation();
+    if (!P.active) return; if (OS.nav && OS.nav.isOpen()) return; const k = e.key; e.preventDefault(); e.stopPropagation(); if (OS.combo(e) === OS.keyOf('quickNav')) { OS.nav.open(); return; } if (OS.live.key('keydown', e)) { if (st) st.dirty = 1; return; }
     if (st.goto != null && /^\d$/.test(k)) { st.goto += k; P.hud(st.goto); return; } if (st.goto != null && k === 'Enter') { const n = +st.goto - 1; st.goto = null; P.hud(''); if (S.slides[n]) showSlide(n, { instant: 1 }); return; }
     if (k === 'Escape') { if (st.goto != null) { st.goto = null; P.hud(''); return; } P.stop(); return; }
     if (blank && (k === 'b' || k === 'B' || k === 'w' || k === 'W' || k === '.')) { blank.remove(); blank = null; return; }
@@ -1693,19 +1840,22 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
     else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen();
   }
   P.hud = (t) => { let e = root.querySelector('.phud'); if (!e) { e = h('div', { class: 'phud' }); root.appendChild(e); } e.textContent = t; e.style.display = t ? '' : 'none'; };
+  P.index = () => (st ? st.i : -1);
+  P.goto = (n, instant) => { if (!st) return; const to = n === 'next' ? st.i + 1 : n === 'prev' ? st.i - 1 : (+n || 1) - 1; if (S.slides[to]) showSlide(to, instant ? { instant: 1 } : { transition: 1 }); };
+  const onKeyUp = (e) => { if (P.active) OS.live.key('keyup', e); };
   P.start = async (idx, opts) => {
-    if (P.active) return; if (ED.editing) ED.commitText(); opts = opts || {}; OS.sound.play('present');
+    if (P.active) return; OS.live.allow = true; if (S.slides.some((s) => s.objs.some((o) => o.code)) && !window.confirm('This deck contains scripts. Run them while presenting?\nOnly run scripts from sources you trust.')) OS.live.allow = false; if (ED.editing) ED.commitText(); opts = opts || {}; OS.sound.play('present');
     root = h('div', { class: 'present' }); cv = h('canvas', { class: 'pcv' }); glcv = h('canvas', { class: 'pcv pgl' }); glcv.style.visibility = 'hidden'; const holder = h('div', { class: 'pstage' }, cv, glcv); root.appendChild(holder); document.body.appendChild(root); ctx = cv.getContext('2d', { alpha: false }); P.active = true; pv = null; blank = null;
     st = { i: idx, step: 0, doneStep: -1, tl: OS.anim.timeline(S.slides[idx]), t0: performance.now(), fpsMode: !!opts.fps, respect: opts.respect !== false, loop: !!opts.loop, fps: opts.fps || 0 };
     if ((OS.settings.get('present.fullscreen') || opts.fps) && root.requestFullscreen) try { await root.requestFullscreen(); } catch (e) {}
     try { trans = await OS.initTrans(glcv); P.transKind = trans.kind; } catch (e) { trans = null; }
-    fitCanvas(); showSlide(idx, { instant: 1 }); let cur; root.addEventListener('pointerdown', (e) => { if (e.target.closest('.pctl')) return; if (e.button === 0) { const l = linkFromEvent(e); if (l) { e.preventDefault(); followLink(l); return; } } if (e.button === 0) next(); else if (e.button === 2) prev(); }); root.addEventListener('contextmenu', (e) => e.preventDefault());
+    fitCanvas(); showSlide(idx, { instant: 1 }); let cur; root.addEventListener('pointerdown', (e) => { if (e.target.closest('.pctl')) return; if (e.button === 0 && st && st.live) { const pt = slidePt(e); if (pt && OS.live.clickAt(pt[0], pt[1])) { e.preventDefault(); st.dirty = 1; return; } } if (e.button === 0) { const l = linkFromEvent(e); if (l) { e.preventDefault(); followLink(l); return; } } if (e.button === 0) next(); else if (e.button === 2) prev(); }); root.addEventListener('contextmenu', (e) => e.preventDefault());
     root.addEventListener('pointermove', (e) => { root.classList.remove('hidecur'); root.style.cursor = linkFromEvent(e) ? 'pointer' : ''; clearTimeout(cur); if (OS.settings.get('present.cursorHide')) cur = setTimeout(() => root.classList.add('hidecur'), 1800); });
-    addEventListener('keydown', onKey, true); addEventListener('resize', fitCanvas); document.addEventListener('fullscreenchange', onFs); raf = requestAnimationFrame(loop);
+    addEventListener('keydown', onKey, true); addEventListener('keyup', onKeyUp, true); addEventListener('resize', fitCanvas); document.addEventListener('fullscreenchange', onFs); raf = requestAnimationFrame(loop);
     if (opts.fps) { st.nextAt = performance.now() + 1000 / opts.fps; P.hud(opts.fps + ' FPS — Space: pause · Esc: stop'); setTimeout(() => st && st.fpsMode && P.hud(''), 2500); }
   };
   function onFs() { if (!document.fullscreenElement && P.active && !pv) { /* user left fullscreen with Esc: end */ P.stop(); } }
-  P.stop = () => { if (!P.active) return; P.active = false; cancelAnimationFrame(raf); removeEventListener('keydown', onKey, true); removeEventListener('resize', fitCanvas); document.removeEventListener('fullscreenchange', onFs); const i = st && st.i; st = null; trans = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); root.remove(); pv = null; OS.sound.play('close'); if (i != null) ED.goto(i, 1); };
+  P.stop = () => { if (!P.active) return; P.active = false; cancelAnimationFrame(raf); removeEventListener('keydown', onKey, true); removeEventListener('keyup', onKeyUp, true); OS.live.end(); OS.nav && OS.nav.close(); removeEventListener('resize', fitCanvas); document.removeEventListener('fullscreenchange', onFs); const i = st && st.i; st = null; trans = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); root.remove(); pv = null; OS.sound.play('close'); if (i != null) ED.goto(i, 1); };
   /* presenter view (in-page): current slide, next slide, notes, timer */
   P.togglePresenter = () => {
     if (pv) { pv.remove(); pv = null; root.classList.remove('withpv'); fitCanvas(); return; }
@@ -1765,6 +1915,50 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
   OS.settings.on('change', (p) => { if (p.startsWith('anim.obo.enabled') && !cfg().enabled) O.stop(); });
   OS.refreshHz = () => OS._hz || 0; (() => { let n = 0, t0; const f = (t) => { if (!t0) t0 = t; n++; if (t - t0 < 500) requestAnimationFrame(f); else OS._hz = Math.round((n * 1000) / (t - t0) / 5) * 5; }; requestAnimationFrame(f); })();
 })(self);
+
+;
+/* Quick navigate: shortcut opens a "teleport to slide" palette (editor + presentation) with bookmarks and recents */
+(() => {
+  'use strict';
+  const OS = self.OS, U = OS.util, h = U.h, S = OS.store; let box = null;
+  const rk = () => 'os.recent.' + S.doc.id;
+  const recents = () => { try { return JSON.parse(localStorage.getItem(rk()) || '[]'); } catch (e) { return []; } };
+  const pushRecent = (id) => { try { localStorage.setItem(rk(), JSON.stringify([id].concat(recents().filter((x) => x !== id)).slice(0, 8))); } catch (e) { /* storage unavailable */ } };
+  const texts = (s) => { const r = []; for (const o of s.objs) { const p = o.text && o.text.p; if (!p) continue; const t = p.map((q) => (q.runs || []).map((x) => x.t || '').join('')).join(' ').trim(); if (t && !/^Click to add /.test(t)) r.push([o.y || 0, t]); } return r.sort((x, y) => x[0] - y[0]); };
+  const textOf = (s) => { const r = texts(s); return r.length ? r[0][1] : ''; }, allText = (s) => texts(s).map((x) => x[1]).join(' ').toLowerCase();
+  const cur = () => (OS.present.active ? OS.present.index() : OS.ed.idx);
+  const go = (i) => { const s = S.slides[i]; if (!s) return; pushRecent(s.id); close(); if (OS.present.active) OS.present.goto(i + 1, true); else OS.ed.goto(i); };
+  const toggle = (i) => S.mutate(S.slides[i], (q) => { if (q.bm) delete q.bm; else q.bm = 1; });
+  function close() { if (box) { box.remove(); box = null; } }
+  function open() {
+    if (box) return close(); if (OS.ed.editing) OS.ed.commitText();
+    const host = document.fullscreenElement || document.querySelector('.present') || document.body, n = S.slides.length;
+    const inp = h('input', { class: 'qin', placeholder: 'Go to slide…  type a number or some text', spellcheck: false }), list = h('div', { class: 'qlist' }), foot = h('div', { class: 'qfoot' }, '↑↓ choose   ↵ go   ⇧↵ bookmark   esc close');
+    box = h('div', { class: 'qnav pctl', onpointerdown: (e) => { e.stopPropagation(); if (e.target === box) close(); } }, h('div', { class: 'qbox' }, inp, list, foot)); host.appendChild(box);
+    let flat = [], sel = 0;
+    const row = (i, k) => { const s = S.slides[i], t = textOf(s) || 'Untitled slide'; return h('div', { class: 'qrow' + (flat[sel] === i && k ? ' on' : ''), onclick: () => go(i), onmousemove: () => { const j = flat.indexOf(i); if (j >= 0 && j !== sel) { sel = j; mark(); } } }, h('b', { class: 'qn' }, i + 1), h('span', { class: 'qt' }, t.length > 70 ? t.slice(0, 70) + '…' : t), i === cur() ? h('i', { class: 'qc' }, 'current') : null, h('button', { class: 'qs' + (s.bm ? ' on' : ''), title: 'Bookmark (Shift+Enter)', onclick: (e) => { e.stopPropagation(); toggle(i); draw(); } }, s.bm ? '★' : '☆')); };
+    const mark = () => { [...list.querySelectorAll('.qrow')].forEach((r, k) => r.classList.toggle('on', k === sel)); const r = list.querySelectorAll('.qrow')[sel]; r && r.scrollIntoView({ block: 'nearest' }); };
+    function draw() {
+      const q = inp.value.trim(), ql = q.toLowerCase(), seen = new Set(), secs = []; const add = (label, arr) => { arr = arr.filter((i) => i >= 0 && i < n && !seen.has(i)); arr.forEach((i) => seen.add(i)); if (arr.length) secs.push([label, arr]); };
+      if (/^\d+$/.test(q) && +q >= 1 && +q <= n) add('Go to', [+q - 1]);
+      if (!q) { add('Bookmarks', S.slides.map((s, i) => (s.bm ? i : -1)).filter((i) => i >= 0)); add('Recent', recents().map((id) => S.slides.findIndex((s) => s.id === id))); }
+      else { const hits = []; for (let i = 0; i < n && hits.length < 50; i++) if (String(i + 1).startsWith(q) || allText(S.slides[i]).includes(ql)) hits.push(i); add('Slides', hits.sort((a, b) => (S.slides[b].bm ? 1 : 0) - (S.slides[a].bm ? 1 : 0))); }
+      flat = secs.flatMap((s) => s[1]); sel = Math.min(sel, Math.max(0, flat.length - 1)); list.innerHTML = '';
+      if (!flat.length) list.append(h('div', { class: 'qempty' }, q ? 'No matching slides' : `${n} slides. Type a number or text, ⇧↵ bookmarks a slide.`));
+      for (const [label, arr] of secs) { list.append(h('div', { class: 'qh' }, label)); arr.forEach((i) => list.append(row(i, 1))); } mark();
+    }
+    inp.addEventListener('input', () => { sel = 0; draw(); });
+    inp.addEventListener('keydown', (e) => {
+      e.stopPropagation(); const k = e.key, c = OS.combo(e);
+      if (k === 'Escape') { e.preventDefault(); close(); } else if (k === 'ArrowDown') { e.preventDefault(); sel = Math.min(flat.length - 1, sel + 1); mark(); } else if (k === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+      else if (k === 'Enter') { e.preventDefault(); if (flat[sel] == null) return; if (e.shiftKey) { const id = flat[sel]; toggle(id); draw(); sel = Math.max(0, flat.indexOf(id)); mark(); } else go(flat[sel]); }
+      else if (c && c === OS.keyOf('quickNav') && (c === '\\' || c.includes('+'))) { e.preventDefault(); close(); }
+    });
+    draw(); inp.focus();
+  }
+  OS.nav = { open, close, isOpen: () => !!box };
+  OS.cmds.quickNav = { id: 'quickNav', label: 'Quick navigate…', key: '\\', run: open };
+})();
 
 ;
 /* Open Slides — file I/O: .opnslide save/open, PPTX import/export, PDF import/export, Google Drive. */
@@ -1871,7 +2065,7 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
             const o = { id: U.uid(), type: 'shape', kind: 'rect', x, y, w, h: hh, rot: xf ? +(xf.getAttribute('rot') || 0) / 60000 : 0, fh: xf && xf.getAttribute('flipH') === '1', fv: xf && xf.getAttribute('flipV') === '1' }; if (spid) idmap.set(spid, o.id);
             if (ln === 'pic') { const bl = dsc(el, 'blip')[0], rid = bl && bl.getAttributeNS(NS.r, 'embed'), r = rels.get(rid); if (r) { const mp = 'ppt/media/' + r.t.split('/').pop(), f = z.get(mp); if (f) { const key = mp; let a = assets.get(key); if (!a) { const mime = /png$/i.test(mp) ? 'image/png' : /gif$/i.test(mp) ? 'image/gif' : /svg$/i.test(mp) ? 'image/svg+xml' : 'image/jpeg'; try { a = await OS.assets.add(await f.blob(mime), mp.split('/').pop()); assets.set(key, a); } catch (e) { rep.push(q(`image ${mp} could not be decoded.`)); continue; } } o.type = 'image'; o.asset = a.id; const sr = dsc(el, 'srcRect')[0]; if (sr) o.crop = ['l', 't', 'r', 'b'].map((k) => +(sr.getAttribute(k) || 0) / 1e5); out.push(o); } } continue; }
             const pg = c1(spPr, 'prstGeom'), cg = c1(spPr, 'custGeom'); let prst = pg ? pg.getAttribute('prst') : 'rect'; if (ln === 'cxnSp' && prst === 'line') prst = 'line'; let cu = null; if (cg) { cu = custOf(cg, spPr); if (cu) prst = 'custom'; else { prst = 'rect'; rep.push(q('an empty freeform shape was replaced by a rectangle.')); } } else if (!PRST.has(prst)) { rep.push(q(`shape “${prst}” is not available and was replaced by a rectangle.`)); prst = 'rect'; } o.kind = prst; if (cu) o.cust = cu;
-            if (pg) { const gl = dsc(pg, 'gd'), angs = ['pie', 'chord', 'blockArc', 'arc'].includes(prst), a = []; for (const g of gl) { const m = /^adj(\d*)$/.exec(g.getAttribute('name') || ''), v = +(g.getAttribute('fmla') || '').replace(/^val\s+/, ''); if (m && isFinite(v)) { const k = (m[1] ? +m[1] : 1) - 1; a[k] = angs && k < 2 ? v / 60000 : v / 1e5; } } if (a.length) o.adj = a; }
+            if (pg) { const gl = dsc(pg, 'gd'), angs = ['pie', 'chord', 'blockArc', 'arc'].includes(prst), a = []; for (const g of gl) { const m = /^adj(\d*)$/.exec(g.getAttribute('name') || ''), v = +(g.getAttribute('fmla') || '').replace(/^val\s+/, ''); if (m && isFinite(v)) { const k = (m[1] ? +m[1] : 1) - 1; a[k] = angs && k < 2 ? v / 60000 : v / 1e5; } } if (prst === 'wedgeRoundRectCallout' && !(a[2] > 0)) a[2] = undefined; if (a.length) o.adj = a; }
             let f = fillOf(spPr); o.fill = f || (ln === 'cxnSp' ? { type: 'none' } : { type: 'none' }); const lnEl = c1(spPr, 'ln'); if (lnEl && !c1(lnEl, 'noFill')) { const c = colorOf(c1(lnEl, 'solidFill')), dsh = c1(lnEl, 'prstDash'); o.stroke = { color: c ? c.c : '#000000', width: lnEl.getAttribute('w') ? E(+lnEl.getAttribute('w')) : 1, dash: dsh ? ({ dash: 'dash', sysDash: 'dash', dot: 'dot', sysDot: 'dot', lgDash: 'longdash', dashDot: 'dashdot' })[dsh.getAttribute('val')] || 'solid' : 'solid' }; const he = c1(lnEl, 'headEnd'), te = c1(lnEl, 'tailEnd'); if (he && he.getAttribute('type') && he.getAttribute('type') !== 'none') o.stroke.head = 'arrow'; if (te && te.getAttribute('type') && te.getAttribute('type') !== 'none') o.stroke.tail = 'arrow'; } else if (!lnEl && ln === 'cxnSp') o.stroke = { color: '#000000', width: 1 };
             const eff = c1(spPr, 'effectLst'), os = eff && c1(eff, 'outerShdw'); if (os) { const c = colorOf(os), d = E(+(os.getAttribute('dist') || 0)), a = (+(os.getAttribute('dir') || 0) / 60000 * Math.PI) / 180; o.shadow = { on: true, color: c ? c.c : '#000000', alpha: c ? c.a : 0.4, blur: E(+(os.getAttribute('blurRad') || 0)), dx: Math.cos(a) * d, dy: Math.sin(a) * d }; }
             const tb = c1(el, 'txBody'); if (tb) {
