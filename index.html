@@ -1136,12 +1136,13 @@ select option{background:var(--floatbase,#1b1d23);color:var(--text)}.dialog inpu
   function compile(o) {
     const reg = (t, fn) => cur.on[t].push({ fn, o }), { W, H } = dims();
     const api = { me: o, W, H, keys, mouse, obj: (n) => cur.slide.objs.find((q) => q.name === n || q.id === n) || null, objects: () => cur.slide.objs.slice(), spawn, remove: (q) => { const i = cur.slide.objs.indexOf(q); if (i >= 0) cur.slide.objs.splice(i, 1); dirty(); }, on: (t, fn) => reg(t, fn), key: (k, fn) => reg('keydown', (e) => (e.key.toLowerCase() === String(k).toLowerCase() ? fn(e) : undefined)), onStart: (fn) => reg('start', fn), onUpdate: (fn) => reg('update', fn), every: (ms, fn) => cur.timers.push({ ms, fn, t: 0, rep: 1, o }), after: (ms, fn) => cur.timers.push({ ms, fn, t: 0, rep: 0, o }), goto: (n) => OS.present.goto && OS.present.goto(n), setText, setColor, random: (a, b) => (b == null ? Math.random() * (a == null ? 1 : a) : a + Math.random() * (b - a)), log: (...a) => console.log('[script]', ...a) };
+    for (const m of String(o.code).matchAll(/(['"`])(.|Arrow\w+)\1/g)) cur.claim.add(m[2].toLowerCase());
     try { const f = new Function(...Object.keys(api), ...GLOB, '\n' + o.code); f(...Object.values(api), ...GLOB.map(() => undefined)); } catch (e) { fail(o, e); }
   }
   L.hasLive = (s) => s.objs.some((o) => (o.phys && o.phys.on) || (o.code && L.allow));
   L.enter = (slide) => {
     cur = null; keys.clear(); errored.clear(); if (!L.hasLive(slide)) return null;
-    const live = U.clone(slide); cur = { slide: live, on: { keydown: [], keyup: [], click: [], start: [], update: [] }, timers: [], dirty: true };
+    const live = U.clone(slide); cur = { claim: new Set(), slide: live, on: { keydown: [], keyup: [], click: [], start: [], update: [] }, timers: [], dirty: true };
     for (const o of live.objs) if (o.phys && o.phys.on) { o.vx = o.phys.static ? 0 : +o.phys.vx || 0; o.vy = o.phys.static ? 0 : +o.phys.vy || 0; }
     for (const o of live.objs.slice()) if (o.code && L.allow) { o._err = 0; compile(o); }
     cur.on.start.forEach((hd) => call(hd)); return live;
@@ -1150,7 +1151,7 @@ select option{background:var(--floatbase,#1b1d23);color:var(--text)}.dialog inpu
   L._cur = () => cur && cur.slide;
   L.key = (type, e) => {
     const k = (e.key || '').toLowerCase(); if (type === 'keydown') keys.add(k); else keys.delete(k); if (!cur) return false;
-    let used = false; for (const hd of cur.on[type]) { if (call(hd, e) === true) used = true; } dirty(); return used && e.key !== 'Escape';
+    let used = false; for (const hd of cur.on[type]) { if (call(hd, e) === true) used = true; } dirty(); return (used || cur.claim.has(k)) && e.key !== 'Escape';
   };
   L.clickAt = (px, py) => {
     if (!cur || !cur.on.click.length) return false; mouse.x = px; mouse.y = py; const set = new Set(cur.on.click.map((hd) => hd.o)), o = OS.ed.linkAt(cur.slide, px, py, (q) => set.has(q)); if (!o) return false;
