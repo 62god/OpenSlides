@@ -68,6 +68,37 @@
 .qn{min-width:30px;text-align:center;font-size:12px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.1)}.qt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qc{font-style:normal;font-size:11px;color:#b7a6ff}.qs{background:none;border:0;color:#9a98b4;font-size:17px;cursor:pointer;padding:0 4px}.qs.on,.qs:hover{color:#ffd200}
 .qempty{padding:18px;color:#9a98b4;text-align:center;font-size:13px}.qfoot{padding:8px 14px;font-size:11px;color:#8c8aa8;border-top:1px solid rgba(255,255,255,.08)}
+
+/* ---- contrast: floating surfaces never rely on a translucent panel alone ---- */
+.pop,.menu,.dialog,.toast{color:var(--text)}.glass .pop,.glass .menu,.glass .dialog,.glass .toast{background:var(--floatbase,#1b1d23);background:color-mix(in srgb,var(--panel) 28%,var(--floatbase,#1b1d23))}
+select option{background:var(--floatbase,#1b1d23);color:var(--text)}.dialog input,.dialog select,.dialog textarea,.menu input{color:var(--text)}
+/* ---- home + about ---- */
+.home,.about{position:fixed;inset:0;z-index:2000;background:var(--appbg,#12121a);color:var(--text);overflow:hidden}.about{overflow:auto;scroll-behavior:smooth}.hscroll{position:absolute;inset:0;overflow:auto}
+.blobs{position:fixed;inset:0;overflow:hidden;pointer-events:none}.blobs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:blob 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:var(--accent);left:-12vmax;top:-14vmax}.blobs i:nth-child(2){background:#ff6ec7;right:-16vmax;top:12vmax;animation-delay:-7s}.blobs i:nth-child(3){background:#2f9bff;left:22vmax;bottom:-24vmax;animation-delay:-13s}
+@keyframes blob{to{transform:translate(8vmax,6vmax) scale(1.18)}}@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes shine{to{background-position:200% 0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{50%{filter:drop-shadow(0 0 46px var(--accent))}}
+.hhead{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:14px max(24px,6vw);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--appbg,#12121a) 70%,transparent)}.hhead b{font-size:17px;font-weight:650}.hlogo{width:30px;height:30px}.sp{flex:1}
+.hbtn{height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--border);background:rgba(127,127,127,.12);color:inherit;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}.hbtn:hover{transform:translateY(-1px);background:rgba(127,127,127,.22)}.hbtn.pri{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
+.hsearch{height:34px;width:min(260px,30vw);padding:0 14px;border-radius:999px;border:1px solid var(--border);background:rgba(127,127,127,.1);color:inherit;outline:0}.hsearch:focus{border-color:var(--accent)}
+.hmain{position:relative;max-width:1180px;margin:0 auto;padding:18px max(24px,5vw) 80px}.hmain h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:30px 0 14px}
+.tpls,.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.tcard,.pcard{position:relative;text-align:left;border:1px solid var(--border);background:var(--panel);color:inherit;border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:3px;animation:up .5s both;animation-delay:calc(var(--i)*55ms);transition:transform .18s,box-shadow .18s,border-color .18s}
+.tcard:hover,.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.35);border-color:var(--accent)}.tcard span,.pcard>span{font-size:12px;color:var(--muted)}.tcard b{font-size:14px;margin-top:6px}
+.thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:rgba(127,127,127,.18)}.thumb canvas{width:100%;height:100%;display:block}
+.pmeta{display:flex;align-items:center;gap:8px;margin-top:6px}.pmeta b{font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pmeta em{font-style:normal;font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+.pact{position:absolute;right:14px;top:14px;display:flex;gap:4px;opacity:0;transform:translateY(-4px);transition:.15s}.pcard:hover .pact{opacity:1;transform:none}.pact button{width:28px;height:28px;border-radius:8px;border:0;background:rgba(20,20,30,.78);color:#fff;cursor:pointer}.pact button:hover{background:var(--accent)}
+.hempty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}
+.aback{position:fixed;left:22px;top:18px;z-index:4}.ahero{position:relative;min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 24px 30px}
+.alogo img{width:150px;height:150px;animation:glow 4s ease-in-out infinite,up .9s both}.ahero h1{font-size:clamp(40px,8vw,84px);margin:18px 0 6px;font-weight:750;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),#ff6ec7,#2f9bff,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s .12s both,shine 7s linear infinite}
+.atag{font-size:clamp(15px,2vw,20px);color:var(--muted);max-width:620px;margin:0 0 24px;animation:up .9s .25s both}.arow{display:flex;gap:12px;align-items:center;animation:up .9s .38s both}
+.agrid{position:relative;max-width:1100px;margin:0 auto;padding:20px max(24px,5vw);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.afeat{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;border:1px solid var(--border);background:var(--panel);transition:transform .2s,border-color .2s}.afeat:hover{transform:translateY(-4px);border-color:var(--accent)}.afeat i{font-style:normal;font-size:24px;color:var(--accent)}.afeat b{font-size:15px}.afeat span{font-size:13px;color:var(--muted);line-height:1.5}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--d,0ms),transform .7s var(--d,0ms)}.reveal.in{opacity:1;transform:none}
+.astats{position:relative;max-width:1100px;margin:30px auto;padding:0 max(24px,5vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;text-align:center}.astat b{display:block;font-size:44px;font-weight:750;color:var(--accent)}.astat span{font-size:13px;color:var(--muted)}
+.aroad,.akeys{position:relative;max-width:780px;margin:30px auto;padding:22px 26px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}.aroad h3,.akeys h3{margin:0 0 8px;font-size:15px}.aroad p{margin:0;color:var(--muted);line-height:1.6;font-size:13.5px}
+.krow{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted)}kbd{font:12px ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:6px;border:1px solid var(--border);background:rgba(127,127,127,.15);color:var(--text)}
+.afoot{position:relative;text-align:center;color:var(--muted);font-size:12.5px;padding:30px 0 70px}
+@media (prefers-reduced-motion:reduce){.blobs i,.alogo img,.ahero h1,.tcard,.pcard{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}body.reduce .blobs i,body.reduce .alogo img,body.reduce .ahero h1{animation:none}
 </style></head><body><div id="app">Loading…</div><div id="toasts"></div><script>/* Open Slides — utilities. Worker-safe (no DOM use at load). */
 (function (G) {
   'use strict';
@@ -964,6 +995,7 @@
     P.known = new Set(slides.map((s) => s.id));
     S.load({ id, title: r.meta.title, created: r.meta.created, modified: r.meta.modified, settings: r.meta.settings, fonts: r.meta.fonts || [], themes: r.meta.themes || [], assets, slides }); P.dirty.clear(); P.structure = false; setStatus('saved'); return true;
   };
+  P.firstSlide = async (id) => tx(['meta', 'slides'], 'readonly', async (m, s) => { const meta = await rq(m.get(id)); if (!meta || !meta.order || !meta.order.length) return null; return { meta, slide: await rq(s.get(id + '|' + meta.order[0])) }; });
   P.list = async () => (await tx('meta', 'readonly', (m) => rq(m.getAll()))) || [];
   P.remove = async (id) => tx(['meta', 'slides', 'assets', 'snaps'], 'readwrite', async (m, s, a, n) => { m.delete(id); for (const st of [s, a, n]) { (await rq(st.getAllKeys(IDBKeyRange.bound(id + '|', id + '|￿')))).forEach((k) => st.delete(k)); } });
   P.snapshot = async (label) => { await P.flush(); const blob = await OS.format.pack(S.doc), doc = S.doc, ts = Date.now(); await tx('snaps', 'readwrite', async (n) => { n.put({ ts, label: label || 'Auto', blob, slideCount: doc.slides.length, title: doc.title }, doc.id + '|' + String(ts).padStart(15, '0')); const ks = await rq(n.getAllKeys(IDBKeyRange.bound(doc.id + '|', doc.id + '|￿'))), max = OS.settings.get('storage.maxSnapshots'); ks.slice(0, Math.max(0, ks.length - max)).forEach((k) => n.delete(k)); }); OS.events.emit('snapshot'); };
@@ -1031,6 +1063,7 @@
       const v = Object.assign({}, t.v); if (a.accent) v['--accent'] = a.accent; if (a.bgColor) v['--appbg'] = a.bgColor;
       if (t.glass) v['--blur'] = a.blur + 'px';
       for (const k in v) r.setProperty(k, v[k]); r.setProperty('--radius', a.radius + 'px'); r.setProperty('--glass', a.glass);
+      { const lum = (c) => { const m = /#([0-9a-f]{6})/i.exec(c || ''), q = /rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c || ''); if (m) { const n = parseInt(m[1], 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; } return q ? (0.2126 * q[1] + 0.7152 * q[2] + 0.0722 * q[3]) / 255 : 0.9; }, dark = lum(v['--text']) > 0.5; r.setProperty('--floatbase', dark ? '#17152a' : '#f6f7fb'); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }
       document.body.classList.toggle('glass', !!t.glass); document.body.classList.toggle('reduce', !!a.reduceMotion);
     },
     exportTheme() { const a = OS.settings.get('appearance'); return JSON.stringify({ openSlidesTheme: 1, base: a.theme, accent: a.accent, bgColor: a.bgColor, glass: a.glass, blur: a.blur, radius: a.radius, vars: (OS.themes.custom()[a.theme] || THEMES[a.theme] || {}).v }, null, 1); },
@@ -1498,7 +1531,7 @@
   const arrows = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] };
   const typing = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   addEventListener('keydown', (e) => {
-    if (OS.capturingKey) return; if (OS.present && OS.present.active) return; if (OS.obo && OS.obo.handle(e)) return;
+    if (OS.capturingKey) return; if (OS.home && OS.home.visible()) return; if (OS.present && OS.present.active) return; if (OS.obo && OS.obo.handle(e)) return;
     if (typing(e.target)) { if (e.target.isContentEditable && e.key === 'Escape') return; if (e.ctrlKey && e.key === 's') { e.preventDefault(); OS.run('save'); } return; }
     const c = OS.combo(e); if (!c) return;
     for (const id in cmds) { if (OS.keyOf(id) === c) { if (cmds[id].en && !cmds[id].en()) continue; e.preventDefault(); cmds[id].run(); return; } }
@@ -1550,7 +1583,7 @@
   ui.buildMenus = (el) => {
     const A = (id) => ({ cmd: id }), sep = { sep: 1 }, noSel = () => !ED.sel.length;
     const M = {
-      File: () => [A('new'), A('open'), { label: 'Open recent', sub: () => { const l = ui._recent || []; return l.length ? l.map((m) => ({ label: m.title + ' (' + new Date(m.modified).toLocaleDateString() + ')', run: () => OS.io.openLocal(m.id) })) : [{ label: 'No saved projects', off: 1 }]; } }, sep, A('save'), A('saveAs'), A('versions'), sep,
+      File: () => [{ label: 'All presentations (Home)', run: () => OS.home.go('#/') }, A('new'), A('open'), { label: 'Open recent', sub: () => { const l = ui._recent || []; return l.length ? l.map((m) => ({ label: m.title + ' (' + new Date(m.modified).toLocaleDateString() + ')', run: () => OS.io.openLocal(m.id) })) : [{ label: 'No saved projects', off: 1 }]; } }, sep, A('save'), A('saveAs'), A('versions'), sep,
         { label: 'Import…', sub: [{ label: 'PowerPoint (.pptx)', run: () => OS.io.pick('.pptx') }, { label: 'PDF (.pdf)', run: () => OS.io.pick('.pdf') }, { label: 'Google Slides (.gslides / from Drive)', run: () => OS.io.pick('.gslides') }, { label: 'Open Slides (.opnslide)', run: () => OS.io.pick('.opnslide') }] },
         { label: 'Download as', sub: [{ label: 'Open Slides (.opnslide)', run: () => OS.io.save(false, true) }, { label: 'PowerPoint (.pptx)', run: () => OS.io.exportPptx() }, { label: 'PDF (.pdf)', run: () => OS.io.exportPdf() }] },
         { label: 'Google Drive', sub: [{ label: 'Connect Google account…', run: () => OS.google.connect() }, { label: 'Save to Drive', run: () => OS.google.save() }, { label: 'Open from Drive…', run: () => OS.google.openPicker() }] }, sep, A('settings')],
@@ -1561,7 +1594,7 @@
       Slide: () => [A('newSlide'), A('dupSlide'), A('delSlide'), A('bgimage'), sep, { label: 'Move slide', sub: [['Up', 'up'], ['Down', 'down'], ['To beginning', 'top'], ['To end', 'bottom']].map(([l, w]) => ({ label: l, run: () => ED.moveSlides(w) })) }, A('skip'), sep, { label: 'Transition & animations…', run: () => ui.panelTab('Animate') }, { label: 'Background…', run: () => ui.panelTab('Slide') }],
       Arrange: () => [A('front'), A('fwd'), A('bwd'), A('back'), sep, { label: 'Align horizontally', sub: [['Left', 'l'], ['Center', 'c'], ['Right', 'r']].map(([l, m]) => ({ label: l, run: () => ED.align(m) })) }, { label: 'Align vertically', sub: [['Top', 't'], ['Middle', 'm'], ['Bottom', 'b']].map(([l, m]) => ({ label: l, run: () => ED.align(m) })) }, { label: 'Distribute horizontally', run: () => ED.distribute('h') }, { label: 'Distribute vertically', run: () => ED.distribute('v') }, sep, A('group'), A('ungroup'), sep, { label: 'Rotate 90°', run: () => ED.editObjs((o) => { o.rot = ((o.rot || 0) + 90) % 360; }) }, { label: 'Flip horizontally', run: () => ED.editObjs((o) => { o.fh = !o.fh; }) }, { label: 'Flip vertically', run: () => ED.editObjs((o) => { o.fv = !o.fv; }) }],
       Tools: () => [{ label: 'One by One Slide Animation Tools…', run: () => ui.settings('Animation') }, A('runFps'), A('fontStore'), sep, A('settings')],
-      Help: () => [A('intro'), A('shortcuts'), { label: 'About Open Slides', run: () => ui.dialog('Open Slides ' + OS.version, h('p', {}, 'A local-first, browser-based presentation editor. Documents are autosaved to IndexedDB and saved as .opnslide files.'), [{ label: 'Close', primary: 1 }]) }],
+      Help: () => [{ label: 'About Open Slides', run: () => OS.home.go('#/about') }, A('intro'), A('shortcuts'), { label: 'Version info', run: () => ui.dialog('Open Slides ' + OS.version, h('p', {}, 'A local-first, browser-based presentation editor. Documents are autosaved to IndexedDB and saved as .opnslide files.'), [{ label: 'Close', primary: 1 }]) }],
     };
     for (const k in M) el.appendChild(h('button', { class: 'mb', 'data-popbtn': 1, onclick: (e) => ui.menu(e.currentTarget, M[k]()), onpointerenter: (e) => popEl && ui.menu(e.currentTarget, M[k]()) }, k));
   };
@@ -2124,6 +2157,93 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
 })(self);
 
 ;
+/* Home (all projects + templates) and About pages. Routing: #/ home, #/about, #/edit editor */
+(() => {
+  'use strict';
+  const OS = self.OS, U = OS.util, h = U.h, S = OS.store, P = OS.persist; let home = null, about = null, token = 0;
+  const ago = (t) => { const s = (Date.now() - t) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 86400 * 30) return Math.floor(s / 86400) + ' d ago'; return new Date(t).toLocaleDateString(); };
+  const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
+
+  /* ---------- templates ---------- */
+  const T = (txt, x, y, w, z, c, a) => { const o = OS.ed.makeText(x, y, w, txt); o.text.d = { z, c, a: a || 'l' }; return o; };
+  const R = (k, x, y, w, hh, fill) => { const o = OS.ed.makeShape(k, x, y, w, hh); o.fill = { type: 'solid', color: fill }; o.stroke = null; return o; };
+  const SL = (objs, bg) => { const s = OS.newSlide('blank'); s.objs = objs; s.bg = bg; return s; };
+  const deck = (title, th, spec) => { const d = S.blankDoc(); d.title = title; d.slides = spec.map((sp) => { const o = [];
+    if (sp.t === 'title') o.push(R('rect', 60, 190, 8, 140, th.accent), T(sp.h, 90, 180, 800, 52, th.fg), T(sp.sub || '', 90, 262, 780, 22, th.muted));
+    else if (sp.t === 'bullets') { o.push(R('rect', 60, 50, 8, 46, th.accent), T(sp.h, 86, 46, 820, 38, th.fg)); const b = T('', 86, 140, 800, 26, th.fg); b.text.p = sp.items.map((x) => ({ runs: [{ t: '•   ' + x }] })); o.push(b); }
+    else o.push(T(sp.h, 80, 170, 800, 60, th.fg, 'c'), T(sp.sub || '', 120, 270, 720, 22, th.muted, 'c'));
+    return SL(o, th.bg); }); return d; };
+  const LIGHT = { bg: { type: 'solid', color: '#f6f7fb' }, fg: '#1d2033', muted: '#5d6380', accent: '#6c4cff' }, GREEN = { bg: { type: 'solid', color: '#f3faf6' }, fg: '#16322a', muted: '#4d6b60', accent: '#1faa75' }, DARK = { bg: { type: 'linear', color: '#0f0c29', color2: '#302b63', angle: 90 }, fg: '#ffffff', muted: '#bdb8f2', accent: '#ff6ec7' };
+  const TPL = [
+    { id: 'blank', name: 'Blank', desc: 'Start from scratch', build: () => S.blankDoc() },
+    { id: 'pitch', name: 'Pitch deck', desc: 'Problem, solution, traction, ask', build: () => deck('Pitch deck', LIGHT, [{ t: 'title', h: 'Your startup name', sub: 'One line that makes people lean in' }, { t: 'bullets', h: 'The problem', items: ['Who has it', 'How much it costs them today', 'Why existing options fall short'] }, { t: 'bullets', h: 'Our solution', items: ['What we built', 'Why it is 10x better', 'Proof it works'] }, { t: 'big', h: 'Traction', sub: 'The one number you are proudest of' }, { t: 'bullets', h: 'The team', items: ['Name, role, superpower', 'Name, role, superpower', 'Name, role, superpower'] }, { t: 'big', h: 'The ask', sub: 'Raising $X to reach Y' }]) },
+    { id: 'lesson', name: 'Lesson', desc: 'Objectives, ideas, example, recap', build: () => deck('Lesson', GREEN, [{ t: 'title', h: 'Lesson title', sub: 'Subject · Grade · Date' }, { t: 'bullets', h: 'Learning objectives', items: ['By the end you will be able to…', 'Second objective', 'Third objective'] }, { t: 'bullets', h: 'Key ideas', items: ['Idea one', 'Idea two', 'Idea three'] }, { t: 'bullets', h: 'Worked example', items: ['Step 1', 'Step 2', 'Step 3'] }, { t: 'big', h: 'Recap and questions', sub: 'What is the one thing to remember?' }]) },
+    { id: 'keynote', name: 'Dark keynote', desc: 'Big statements on a gradient', build: () => deck('Keynote', DARK, [{ t: 'title', h: 'Big idea, small words', sub: 'Your name · Event · 2026' }, { t: 'big', h: 'One sentence per slide', sub: 'Let the room breathe' }, { t: 'bullets', h: 'Three things to remember', items: ['First', 'Second', 'Third'] }, { t: 'big', h: 'Thank you', sub: 'Questions?' }]) },
+    { id: 'demo', name: 'Interactive demo', desc: 'Physics and scripts, ready to play', build: () => { const d = S.blankDoc(); d.title = 'Interactive demo';
+      const P0 = (x) => Object.assign({ on: true, gravity: 1, bounce: 0.5, friction: 0.1, collide: true, bounds: true, static: false, vx: 0, vy: 0 }, x);
+      const hero = R('ellipse', 120, 300, 70, 70, '#4f8cff'); hero.name = 'hero'; hero.code = "const speed = 260;\nonUpdate((dt) => {\n  if (keys.has('w')) me.y -= speed * dt;\n  if (keys.has('s')) me.y += speed * dt;\n  if (keys.has('a')) me.x -= speed * dt;\n  if (keys.has('d')) me.x += speed * dt;\n  me.x = Math.max(0, Math.min(W - me.w, me.x));\n  me.y = Math.max(0, Math.min(H - me.h, me.y));\n});\nkey(' ', () => { setColor(me, '#' + Math.floor(random(0xffffff)).toString(16).padStart(6, '0')); return true; });";
+      const cat = R('rect', 0, 0, 960, 540, '#000000'); cat.fill = { type: 'none' }; cat.name = 'catcher'; cat.code = "on('click', () => {\n  spawn({ kind: 'ellipse', name: 'drop', x: mouse.x - 20, y: mouse.y - 20, w: 40, h: 40,\n    fill: '#' + Math.floor(random(0xffffff)).toString(16).padStart(6, '0'),\n    physics: { bounce: random(0.3, 0.95), vx: random(-200, 200) } });\n});\nkey('c', () => { objects().filter(o => o.name === 'drop').forEach(remove); });";
+      const fl = R('rect', 0, 500, 960, 40, '#3a4a5c'); fl.phys = P0({ static: true, bounds: false }); const b1 = R('ellipse', 200, 40, 60, 60, '#ff5d73'); b1.phys = P0({ bounce: 0.9 });
+      d.slides = [SL([T('Scripts + physics', 50, 30, 860, 44, '#ffffff'), T('Present, then W A S D moves the ball. Space = new color.', 50, 90, 860, 18, '#c9c6ff'), hero], { type: 'linear', color: '#0f0c29', color2: '#302b63', angle: 90 }), SL([cat, T('Physics playground', 50, 24, 700, 36, '#ffffff'), T('Click = drop a ball  ·  C = clear', 50, 72, 860, 16, '#9fb3c8'), fl, b1], { type: 'linear', color: '#101820', color2: '#1d2b3a', angle: 90 })]; return d; } },
+  ];
+
+  /* ---------- project actions ---------- */
+  const load = async (id) => { await P.flush(); if (id !== S.doc.id) { const ok = await P.loadDoc(id); if (!ok) { OS.ui.toast('Could not open that presentation', 'error'); return false; } await OS.fontStore.restore(S.doc.fonts); P.touchDoc(); OS.events.emit('doc'); OS.ed.layout(); } return true; };
+  const openProj = async (id) => { if (await load(id)) go('#/edit'); };
+  const newFrom = async (t) => { await P.flush(); await OS.io.setDoc(t.build()); OS.ed.layout(); go('#/edit'); OS.ui.toast(t.id === 'blank' ? 'New presentation created' : t.name + ' template ready', 'ok'); };
+  const dup = async (id) => { if (!(await load(id))) return; const d = S.doc; await OS.io.setDoc(Object.assign({}, d, { id: U.uid('d'), title: d.title + ' (copy)', slides: S.slides.map((s) => U.clone(s)), assets: new Map(d.assets), created: Date.now(), modified: Date.now() })); OS.ui.toast('Duplicated', 'ok'); render(); };
+  const ren = async (id, cur) => { const t = prompt('Rename presentation', cur); if (!t || !t.trim()) return; if (!(await load(id))) return; S.doc.title = t.trim(); P.touchDoc(); await P.flush(); OS.events.emit('doc'); render(); };
+  const del = async (id, title) => { if (!confirm('Delete "' + title + '" permanently? This cannot be undone.')) return; const was = id === S.doc.id; await P.flush(); await P.remove(id); if (was) await OS.io.setDoc(S.blankDoc()); OS.ui.toast('Deleted', 'ok'); render(); };
+
+  /* ---------- home ---------- */
+  async function render() {
+    if (!home) return; const my = ++token; await P.flush(); const q = (home.querySelector('.hsearch').value || '').toLowerCase(), list = ((await P.list()) || []).filter((m) => (m.title || '').toLowerCase().includes(q)).sort((a, b) => b.modified - a.modified); if (my !== token) return;
+    const tp = home.querySelector('.tpls'), gr = home.querySelector('.pgrid'); tp.innerHTML = ''; gr.innerHTML = '';
+    TPL.forEach((t, i) => { const th = h('div', { class: 'thumb' }); try { th.append(OS.rasterize(t.build().slides[0], 320, 180)); } catch (e) { /* preview optional */ } tp.append(h('div', { class: 'tcard', tabindex: 0, role: 'button', style: `--i:${i}`, onclick: () => newFrom(t) }, th, h('b', {}, t.name), h('span', {}, t.desc))); });
+    if (!list.length) gr.append(h('div', { class: 'hempty' }, q ? 'No presentations match your search.' : 'No presentations yet. Pick a template above to begin.'));
+    list.forEach(async (m, i) => { const th = h('div', { class: 'thumb' }), cur = m.id === S.doc.id;
+      const card = h('div', { class: 'pcard', style: `--i:${i}`, onclick: () => openProj(m.id) }, th, h('div', { class: 'pmeta' }, h('b', {}, m.title || 'Untitled'), cur ? h('em', {}, 'Editing') : null), h('span', {}, `Edited ${ago(m.modified)} · ${(m.order || []).length} slides`),
+        h('div', { class: 'pact', onclick: (e) => e.stopPropagation() }, h('button', { title: 'Duplicate', onclick: () => dup(m.id) }, '⧉'), h('button', { title: 'Rename', onclick: () => ren(m.id, m.title) }, '✎'), h('button', { title: 'Delete', onclick: () => del(m.id, m.title) }, '🗑'))); gr.append(card);
+      try { const sl = cur ? S.slides[0] : ((await P.firstSlide(m.id)) || {}).slide; if (sl) th.append(OS.rasterize(sl, 320, 180)); } catch (e) { /* thumbnail optional */ } });
+  }
+  function buildHome() {
+    const inp = h('input', { class: 'hsearch', placeholder: 'Search presentations…', oninput: U.debounce(() => render(), 150) });
+    home = h('div', { class: 'home' }, h('div', { class: 'blobs' }, h('i'), h('i'), h('i')),
+      h('div', { class: 'hscroll' }, h('header', { class: 'hhead' }, h('img', { class: 'hlogo', src: OS.logo.small, alt: '' }), h('b', {}, 'Open Slides'), h('span', { class: 'sp' }), inp, h('button', { class: 'hbtn', onclick: () => go('#/about') }, 'About'), h('button', { class: 'hbtn', onclick: async () => { const id = S.doc.id; await OS.io.openDialog(); if (S.doc.id !== id) go('#/edit'); } }, 'Open file…'), h('button', { class: 'hbtn pri', onclick: () => newFrom(TPL[0]) }, '+ New')),
+        h('main', { class: 'hmain' }, h('h2', {}, 'Start a new presentation'), h('div', { class: 'tpls' }), h('h2', {}, 'Your presentations'), h('div', { class: 'pgrid' })))); document.body.append(home);
+  }
+
+  /* ---------- about ---------- */
+  const FEATS = [['◇', 'Vector shapes', '154 editable presets with handles, gradients, shadows, text, grouping and alignment.'], ['✦', 'Motion', '10 object animations and 8 slide transitions, composited on the GPU with WebGPU (WebGL and 2D fallbacks).'], ['▶', 'Present your way', 'Presenter view with notes, Run at Framerate, and One by One slide animation tools.'], ['⚙', 'Physics + scripting', 'Gravity, collisions and bounce, plus per-object JavaScript for keys, clicks and timers.'], ['◐', 'Themes + gradients', '9 themes including Frosted Glass, a multi-stop gradient picker, accent and transparency controls.'], ['⛁', 'Local-first', 'Autosave to your browser, version snapshots and recovery. Nothing leaves your device unless you export.'], ['⇄', 'Files', 'Own .opnslide format, PPTX and PDF import, PPTX and PDF export with a report of anything unsupported.'], ['⌁', 'Fast navigation', 'Quick navigate with bookmarks and recents, slide links, and 10,000-slide decks with a virtualized filmstrip.']];
+  function buildAbout() {
+    const stat = (n, l) => h('div', { class: 'astat reveal' }, h('b', { 'data-n': n }, '0'), h('span', {}, l));
+    about = h('div', { class: 'about' }, h('div', { class: 'blobs' }, h('i'), h('i'), h('i')),
+      h('button', { class: 'hbtn aback', onclick: () => go('#/') }, '← Back'),
+      h('section', { class: 'ahero' }, h('div', { class: 'alogo' }, h('img', { src: OS.logo.big, alt: 'Open Slides' })), h('h1', {}, 'Open Slides'), h('p', { class: 'atag' }, 'A fast, local-first presentation editor that runs entirely in your browser.'), h('div', { class: 'arow' }, h('button', { class: 'hbtn pri', onclick: () => go('#/') }, 'Start creating'), h('span', { class: 'chip' }, 'v' + OS.version))),
+      h('section', { class: 'agrid' }, FEATS.map((f, i) => h('div', { class: 'afeat reveal', style: `--d:${i * 70}ms` }, h('i', {}, f[0]), h('b', {}, f[1]), h('span', {}, f[2])))),
+      h('section', { class: 'astats' }, stat(154, 'vector shapes'), stat(9, 'built-in themes'), stat(8, 'transition types'), stat(10000, 'slides stress-tested')),
+      h('section', { class: 'aroad reveal' }, h('h3', {}, 'Still on the road'), h('p', {}, 'Real-time collaboration, worker-based thumbnails, and carrying animations, links, physics and scripts through PowerPoint export are not built yet.')),
+      h('section', { class: 'akeys reveal' }, h('h3', {}, 'Handy shortcuts'), h('div', { class: 'krow' }, [['quickNav', 'Quick navigate'], ['link', 'Add link'], ['present', 'Present']].map(([id, l]) => h('span', {}, h('kbd', {}, (OS.cmds[id] && OS.keyLabel(id)) || '—'), ' ' + l)))), h('footer', { class: 'afoot reveal' }, 'Made with care. Your slides stay on your device.'));
+    document.body.append(about);
+  }
+  function revealAbout() {
+    about.scrollTop = 0; about.querySelectorAll('.reveal').forEach((e) => e.classList.remove('in')); about.querySelectorAll('[data-n]').forEach((b) => { b.textContent = '0'; b._done = 0; });
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; en.target.classList.add('in'); const b = en.target.querySelector('[data-n]'); if (b && !b._done) { b._done = 1; const n = +b.dataset.n, t0 = performance.now(), step = (t) => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString() + (k === 1 && n >= 10000 ? '+' : ''); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } io.unobserve(en.target); }), { root: about, threshold: 0.2 });
+    about.querySelectorAll('.reveal').forEach((e) => io.observe(e));
+  }
+
+  /* ---------- routing ---------- */
+  function route() {
+    const hs = location.hash || '#/'; if (!home) buildHome(); if (!about) buildAbout();
+    const mode = hs.startsWith('#/edit') ? 'edit' : hs.startsWith('#/about') ? 'about' : 'home';
+    home.style.display = mode === 'home' ? '' : 'none'; about.style.display = mode === 'about' ? '' : 'none';
+    if (mode === 'home') render(); if (mode === 'about') revealAbout(); if (mode === 'edit') setTimeout(() => OS.ed.layout(), 30);
+  }
+  addEventListener('hashchange', route);
+  OS.home = { go, route, start: () => { if (!/^#\/edit/.test(location.hash)) location.hash = '#/'; route(); }, visible: () => !!home && (home.style.display !== 'none' || about.style.display !== 'none') };
+})();
+
+;
 /* Open Slides — settings, Font Store, version history, intro, perf HUD, app bootstrap. */
 (function (G) {
   'use strict';
@@ -2211,7 +2331,7 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
   const panel = h('div', { id: 'panel' });
   const count = h('span', {}, '');
   app.append(
-    h('div', { id: 'top' }, h('div', { class: 'logo' }, h('img', { src: OS.logo.small, alt: 'Open Slides', draggable: false })), h('div', { class: 'tcol' }, title, menubar), h('div', { class: 'tright' }, status, h('span', { class: 'pgrp' }, presBtn, presDrop), h('button', { class: 'btn', title: 'Settings', onclick: () => ui.settings() }, '⚙'))),
+    h('div', { id: 'top' }, h('div', { class: 'logo', title: 'All presentations', style: 'cursor:pointer', onclick: () => OS.home.go('#/') }, h('img', { src: OS.logo.small, alt: 'Open Slides', draggable: false })), h('div', { class: 'tcol' }, title, menubar), h('div', { class: 'tright' }, status, h('span', { class: 'pgrp' }, presBtn, presDrop), h('button', { class: 'btn', title: 'Settings', onclick: () => ui.settings() }, '⚙'))),
     toolbar,
     h('div', { id: 'work' }, film, h('div', { id: 'center' }, stage, h('div', { id: 'notewrap' }, notes)), panel),
     h('div', { id: 'bar' }, count, h('span', { class: 'sp' }), h('button', { class: 'lnk', onclick: () => document.body.classList.toggle('nopanel') }, 'Toggle panel')),
@@ -2230,7 +2350,7 @@ fn hs(q:vec2<f32>)->f32{return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453
   (async () => {
     let ok = false; try { ok = await OS.persist.loadLast(); } catch (e) { console.warn(e); }
     if (ok) { await OS.fontStore.restore(S.doc.fonts); ui.toast('Restored your last presentation', 'ok'); } else { await OS.io.adopt().catch(() => {}); }
-    OS.events.emit('doc'); ED.layout(); upd();
+    OS.events.emit('doc'); ED.layout(); upd(); OS.home.start();
     if (!OS.settings.get('advanced.introSeen')) ui.intro();
     { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = OS.logo.small; document.head.appendChild(l); }
     G.__osReady = true;
