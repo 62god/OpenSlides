@@ -99,6 +99,11 @@ select option{background:var(--floatbase,#1b1d23);color:var(--text)}.dialog inpu
 .krow{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted)}kbd{font:12px ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:6px;border:1px solid var(--border);background:rgba(127,127,127,.15);color:var(--text)}
 .afoot{position:relative;text-align:center;color:var(--muted);font-size:12.5px;padding:30px 0 70px}
 @media (prefers-reduced-motion:reduce){.blobs i,.alogo img,.ahero h1,.tcard,.pcard{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}body.reduce .blobs i,body.reduce .alogo img,body.reduce .ahero h1{animation:none}
+
+.acct{width:min(430px,86vw);display:flex;flex-direction:column;gap:10px}.ahint{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}.arow2{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.arow2 .pn{width:100%;height:32px}
+.arow3{display:flex;gap:8px;margin-top:2px}.aok{font-size:13px}.amsg{font-size:12.5px;padding:8px 10px;border-radius:8px;background:rgba(127,127,127,.14)}.cloudthumb{display:grid;place-items:center;font-size:34px;color:var(--accent)}
+/* layering: dialogs, menus and toasts must sit above the Home/About pages (2000) */
+.backdrop{z-index:2600}.pop,.menu{z-index:2700}#toasts,.toasts{z-index:2800!important}
 </style></head><body><div id="app">Loading…</div><div id="toasts"></div><script>/* Open Slides — utilities. Worker-safe (no DOM use at load). */
 (function (G) {
   'use strict';
